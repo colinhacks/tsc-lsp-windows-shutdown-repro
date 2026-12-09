@@ -25,7 +25,12 @@ function project() {
 
 function session(root, waitLonger) {
   return new Promise((resolve) => {
-    const server = spawn(process.execPath, [tsc, "--lsp", "--stdio"], { cwd: root, stdio: ["pipe", "pipe", "ignore"] });
+    const server = spawn(process.execPath, [tsc, "--lsp", "--stdio"], { cwd: root, stdio: ["pipe", "pipe", "pipe"] });
+    let stderr = "";
+    let exitedEarly = null;
+    server.stderr.on("data", (chunk) => { stderr = (stderr + chunk).slice(-2000); });
+    server.stdin.on("error", () => {});
+    const closed = new Promise((r) => server.once("close", (code) => r(code)));
     let buffer = Buffer.alloc(0);
     let nextId = 0;
     const pending = new Map();
@@ -63,6 +68,7 @@ function session(root, waitLonger) {
         for (let i = 0; i < 3; i++) writeFileSync(join(root, `written-${i}.txt`), String(Date.now()));
         await new Promise((r) => setTimeout(r, Math.random() * 300));
       }
+      if (server.exitCode !== null) exitedEarly = { code: server.exitCode, stderr };
       const sent = Date.now();
       const reply = request("shutdown", undefined, waitLonger ? 300_000 : 20_000);
       const hung = await Promise.race([reply, new Promise((r) => setTimeout(() => r("timeout"), 20_000))]) === "timeout";
@@ -71,24 +77,27 @@ function session(root, waitLonger) {
       send({ method: "exit" });
       server.stdin.end();
       const kill = setTimeout(() => server.kill(), 10_000);
-      server.once("close", () => { clearTimeout(kill); resolve({ hung, lateMs }); });
+      await closed;
+      clearTimeout(kill);
+      resolve({ hung, lateMs, exitedEarly });
     })();
   });
 }
 
-let sessions = 0, hangs = 0;
+let sessions = 0, hangs = 0, crashes = 0;
 async function worker() {
   while (Date.now() < end) {
     const root = project();
-    const { hung, lateMs } = await session(root, hangs < 3);
+    const { hung, lateMs, exitedEarly } = await session(root, hangs < 3);
     sessions++;
+    try { rmSync(root, { recursive: true, force: true }); } catch {}
+    if (exitedEarly) { crashes++; console.log(`session ${sessions}: the server exited with code ${exitedEarly.code} before shutdown:\n${exitedEarly.stderr}`); continue; }
     if (hung) {
       hangs++;
       const late = lateMs === undefined ? "" : lateMs === null ? "; still no reply after 300 s" : `; the reply came after ${lateMs} ms`;
       console.log(`session ${sessions}: no reply to shutdown within 20 s${late}`);
     }
-    try { rmSync(root, { recursive: true, force: true }); } catch {}
   }
 }
 await Promise.all([worker(), worker(), worker(), worker()]);
-console.log(`${mode}: ${hangs} of ${sessions} sessions got no reply to shutdown within 20 s`);
+console.log(`${mode}: ${hangs} of ${sessions} sessions got no reply to shutdown within 20 s${crashes ? `; ${crashes} servers exited before shutdown` : ""}`);
