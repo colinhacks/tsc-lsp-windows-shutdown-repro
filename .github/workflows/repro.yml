@@ -1,0 +1,31 @@
+name: repro
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: how long each job loops
+        default: "2400"
+
+permissions:
+  contents: read
+
+jobs:
+  loop:
+    name: ${{ matrix.os }}, typescript@${{ matrix.typescript }}, ${{ matrix.mode }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest]
+        typescript: [7.2.0-dev.20261208.1, 7.0.2]
+        mode: [writes, no-writes]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-save typescript@${{ matrix.typescript }}
+      - run: node node_modules/typescript/bin/tsc --version
+      - run: node lsp-shutdown.mjs ${{ inputs.seconds }} ${{ matrix.mode }}
