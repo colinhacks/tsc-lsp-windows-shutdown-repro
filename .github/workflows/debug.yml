@@ -1,0 +1,64 @@
+name: debug
+
+# The same loop on a tsc built from the nightly's own commit, with one change:
+# a goroutine dump when shutdown has run for 5 s (debug/shutdown_dump.go).
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: how long the loop runs
+        default: "2400"
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: windows-latest
+    timeout-minutes: 70
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: microsoft/TypeScript
+          ref: 37bcb0e907ba5311a7f012e9d105a3fbe6da7922 # what typescript@7.2.0-dev.20261208.1's tsc.exe was built from
+          path: ts-src
+          fetch-depth: 1
+          sparse-checkout: |
+            tsc/cmd
+            tsc/internal
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+          cache: false
+      - name: Build tsc with the dump
+        run: |
+          set -euo pipefail
+          cp debug/shutdown_dump.go ts-src/tsc/internal/lsp/
+          sed -i 's/^func (s \*Server) handleShutdown(.*{$/&\n\tdefer startShutdownDump()()/' ts-src/tsc/internal/lsp/server.go
+          grep -n -A 2 "func (s \*Server) handleShutdown" ts-src/tsc/internal/lsp/server.go
+          cd ts-src/tsc && GOWORK=off go build -o "$RUNNER_TEMP/tsc.exe" ./cmd/tsc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-save typescript@7.2.0-dev.20261208.1
+      - name: Put the debug build in place of the package's tsc.exe
+        run: |
+          set -euo pipefail
+          exe=$(find node_modules/@typescript -name tsc.exe)
+          echo "$exe"
+          cp "$RUNNER_TEMP/tsc.exe" "$exe"
+          node node_modules/typescript/bin/tsc --version
+      - run: |
+          mkdir -p "$RUNNER_TEMP/dumps"
+          TSC_GOROUTINE_DUMP_DIR="$RUNNER_TEMP/dumps" node lsp-shutdown.mjs ${{ inputs.seconds }} writes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goroutine-dumps
+          path: ${{ runner.temp }}/dumps
+          if-no-files-found: ignore
