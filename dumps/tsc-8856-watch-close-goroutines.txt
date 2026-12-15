@@ -1,0 +1,267 @@
+goroutine 34109 [running]:
+runtime/pprof.writeGoroutineStacks({0x7ff61a0313b0, 0x2fc6b8faa000})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/pprof/pprof.go:816 +0x69
+runtime/pprof.writeGoroutine({0x7ff61a0313b0?, 0x2fc6b8faa000?}, 0x7ff618389735?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/pprof/pprof.go:779 +0x25
+runtime/pprof.(*Profile).WriteTo(0x7ff618db56c2?, {0x7ff61a0313b0?, 0x2fc6b8faa000?}, 0x1b6?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/pprof/pprof.go:405 +0x149
+github.com/microsoft/TypeScript/tsc/internal/execute/watchmanager.startStallDump.func1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watchmanager/stall_dump.go:20 +0x129
+created by time.goFunc
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/time/sleep.go:182 +0x2d
+
+goroutine 1 [select]:
+main.runWithSignals(0x7ff61a036620)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/cmd/tsc/main.go:39 +0x215
+main.runMain()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/cmd/tsc/main.go:20 +0x1f
+main.main()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/cmd/tsc/main.go:15 +0x13
+
+goroutine 8 [syscall]:
+os/signal.signal_recv()
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/sigqueue.go:152 +0x98
+os/signal.loop()
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/signal/signal_unix.go:23 +0x13
+created by os/signal.Notify.func2.1 in goroutine 1
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/signal/signal.go:164 +0x1f
+
+goroutine 9 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b9042fc0?, 0x2fc6b9042fe0?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x0?, {0x2fc6b9042fc0?, 0x2fc6b9042ff8?, 0x2fc6bacd6380?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+golang.org/x/sys/windows.CancelIoEx(0x30c, 0x2fc6b9043070?)
+	C:/Users/runneradmin/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go:1802 +0x6d
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsSubscription).stopLocked(...)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:433
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsSubscription).stop(0x2fc6ba449220)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:439 +0x8e
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsBackend).closeWatch(0x7ff618cf3a00?, 0x2fc6ba2df1d0?)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:475 +0x6f
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*watcherBase).watchRemove(0x2fc6ba83d580, 0x2fc6ba2df140)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/watcher.go:783 +0xb5
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*watch).Close(0x2fc6ba8fa540)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/watcher.go:641 +0xa4
+github.com/microsoft/TypeScript/tsc/internal/execute/watchmanager.(*WatchManager).ReconcileWatches.func3.1(0x2fc6ba104cf0)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watchmanager/watchmanager.go:279 +0x4d
+github.com/microsoft/TypeScript/tsc/internal/execute/watchmanager.(*WatchManager).ReconcileWatches.func3({0x2fc6b8e117c0, 0x3d}, 0x2fc6ba104cf0?)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watchmanager/watchmanager.go:279 +0x92
+github.com/microsoft/TypeScript/tsc/internal/core.DiffMapsFunc[...](0x2fc6b8f2ab40, 0x2fc6b9043528?, 0x7ff61a038678, 0x2fc6b9043580, 0x2fc6b9043570?, 0x2fc6b9043558)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/core/core.go:809 +0x364
+github.com/microsoft/TypeScript/tsc/internal/execute/watchmanager.(*WatchManager).ReconcileWatches(0x2fc6b8ee1180, 0x2fc6ba69d350)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watchmanager/watchmanager.go:265 +0x413
+github.com/microsoft/TypeScript/tsc/internal/execute.(*Watcher).reconcileWatches(0x2fc6b8ee3680, {0x2fc6b8de2a08?, 0x2fc6b8d6a780?, 0x47?})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watcher.go:287 +0x34
+github.com/microsoft/TypeScript/tsc/internal/execute.(*Watcher).doBuild(0x2fc6b8ee3680, {0x7ff61a033610, 0x2fc6b8dfa4b0})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watcher.go:585 +0x1145
+github.com/microsoft/TypeScript/tsc/internal/execute.(*Watcher).DoCycle(0x2fc6b8ee3680, {0x7ff61a033610, 0x2fc6b8dfa4b0})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watcher.go:395 +0x497
+github.com/microsoft/TypeScript/tsc/internal/execute/watchmanager.(*WatchManager).RunLoop(0x2fc6b8ee1180, {0x7ff61a033610, 0x2fc6b8dfa4b0}, 0x2fc6b9043c88)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watchmanager/watchmanager.go:389 +0x42
+github.com/microsoft/TypeScript/tsc/internal/execute.(*Watcher).start(0x2fc6b8ee3680, {0x7ff61a033610, 0x2fc6b8dfa4b0})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/watcher.go:177 +0x645
+github.com/microsoft/TypeScript/tsc/internal/execute.tscCompilation({0x7ff61a033610, 0x2fc6b8dfa4b0}, {0x7ff61a034c10, 0x2fc6b8db8960}, 0x2fc6b8dcd040, {0x0, 0x0})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/tsc.go:257 +0xf25
+github.com/microsoft/TypeScript/tsc/internal/execute.CommandLine({0x7ff61a033610, 0x2fc6b8dfa4b0}, {0x7ff61a034c10, 0x2fc6b8db8960}, {0x2fc6b8db4090, 0x3, 0x3}, {0x0, 0x0})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/execute/tsc.go:66 +0x218
+main.run({0x7ff61a033610, 0x2fc6b8dfa4b0})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/cmd/tsc/main.go:77 +0x12b
+main.runWithSignals.func1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/cmd/tsc/main.go:34 +0x2b
+created by main.runWithSignals in goroutine 1
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/cmd/tsc/main.go:33 +0x199
+
+goroutine 566 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b9bf1e48?, 0x7ff61a076a08?, 0x2fc6b9bf1df8?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x7ff61a0769f8?, {0x2fc6b9bf1e48?, 0x7ff6183e41df?, 0x2fc6b9bf1e40?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+golang.org/x/sys/windows.WaitForSingleObject(0x284, 0xffffffff)
+	C:/Users/runneradmin/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go:3641 +0x69
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait(0x2fc6ba83d5c0, 0x2fc6baca16d0)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:245 +0xac
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsSubscription).run(0x2fc6baca16d0)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:274 +0x1a5
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsBackend).subscribe in goroutine 9
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:460 +0xd9
+
+goroutine 63 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b9c09868?, 0x2fc6b9c09890?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x20?, {0x2fc6b9c09868?, 0x7ff6184ce50c?, 0x2?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+syscall.readFile(0x1d0, {0x2fc6b928c000?, 0x1000, 0x7ff61a07afc0?}, 0x7ff619e10c80?, 0xa?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/zsyscall_windows.go:1030 +0xb9
+syscall.ReadFile(...)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/syscall_windows.go:510
+internal/poll.(*FD).Read.func1(0x7ff61a07a7c0?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/internal/poll/fd_windows.go:619 +0x4a
+internal/poll.(*FD).execIO(0x2fc6b8e28480, 0x72, 0x2fc6b9c09ab8, {0x2fc6b9c09a88, 0x1, 0x7b7ff6183856bb?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/internal/poll/fd_windows.go:303 +0x1ed
+internal/poll.(*FD).Read(0x2fc6b8e28480, {0x2fc6b928c000, 0x1000, 0x1000})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/internal/poll/fd_windows.go:618 +0x2e9
+os.(*File).read(...)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/file_posix.go:30
+os.(*File).Read(0x2fc6b8e02048, {0x2fc6b928c000?, 0x2fc6b9bc3660?, 0x1a00c6b9c09c50?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/file.go:144 +0x4f
+main.(*childProcess).Read(0x200?, {0x2fc6b928c000?, 0x2fc6b9f0dc00?, 0x2fc6b9c09c30?})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/cmd/tsc/sys.go:101 +0x22
+bufio.(*Reader).fill(0x2fc6b8e389c0)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/bufio/bufio.go:113 +0x103
+bufio.(*Reader).ReadSlice(0x2fc6b8e389c0, 0xa)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/bufio/bufio.go:377 +0x29
+bufio.(*Reader).collectFragments(0x2fc6b8e389c0, 0xa)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/bufio/bufio.go:452 +0x85
+bufio.(*Reader).ReadBytes(0x2fc6b9c09d60?, 0xb8?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/bufio/bufio.go:479 +0x17
+github.com/microsoft/TypeScript/tsc/internal/jsonrpc.(*Reader).Read(0x2fc6b8e020d8)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/jsonrpc/baseproto.go:38 +0x49
+github.com/microsoft/TypeScript/tsc/internal/ipc.(*JSONRPCProtocol).ReadMessage(0x2fc6b8e2f380?)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/ipc/protocol_jsonrpc.go:29 +0x1a
+github.com/microsoft/TypeScript/tsc/internal/ipc.(*AsyncConn).Run(0x2fc6b8e2f380, {0x7ff61a033610, 0x2fc6b8dfa640})
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/ipc/conn_async.go:87 +0xff
+github.com/microsoft/TypeScript/tsc/internal/contentmapper.NewHostWithOptions.func1.1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/contentmapper/hostimpl.go:341 +0x31
+created by github.com/microsoft/TypeScript/tsc/internal/contentmapper.NewHostWithOptions.func1 in goroutine 50
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/contentmapper/hostimpl.go:340 +0x8a5
+
+goroutine 62 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b9059a20?, 0x2fc6b8e6c300?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x24a614a0288?, {0x2fc6b9059a20?, 0x24a3c211b90?, 0x7ff618e6afe0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+syscall.readFile(0x1d8, {0x2fc6b9290000?, 0x2000, 0x3?}, 0x0?, 0x3?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/zsyscall_windows.go:1030 +0xb9
+syscall.ReadFile(...)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/syscall_windows.go:510
+internal/poll.(*FD).Read.func1(0x7ff61a07a7c0?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/internal/poll/fd_windows.go:619 +0x4a
+internal/poll.(*FD).execIO(0x2fc6b8e28600, 0x72, 0x2fc6b9059c70, {0x2fc6b9059c40, 0x1, 0x24a3c211b90?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/internal/poll/fd_windows.go:303 +0x1ed
+internal/poll.(*FD).Read(0x2fc6b8e28600, {0x2fc6b9290000, 0x2000, 0x2000})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/internal/poll/fd_windows.go:618 +0x2e9
+os.(*File).read(...)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/file_posix.go:30
+os.(*File).Read(0x2fc6b8e02058, {0x2fc6b9290000?, 0x3?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/file.go:144 +0x4f
+io.discard.ReadFrom({}, {0x7ff61a031630, 0x2fc6b8e02058})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/io/io.go:666 +0x6d
+io.copyBuffer({0x7ff61a0318b0, 0x7ff61a0f7e60}, {0x7ff61a031630, 0x2fc6b8e02058}, {0x0, 0x0, 0x0})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/io/io.go:415 +0x151
+io.Copy(...)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/io/io.go:388
+os.genericWriteTo(0x0?, {0x7ff61a0318b0?, 0x7ff61a0f7e60?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/file.go:295 +0x35
+os.(*File).WriteTo(0x7ff61a0705f0?, {0x7ff61a0318b0?, 0x7ff61a0f7e60?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/file.go:273 +0x49
+io.copyBuffer({0x7ff61a0318b0, 0x7ff61a0f7e60}, {0x7ff61a0313f0, 0x2fc6b8e02058}, {0x0, 0x0, 0x0})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/io/io.go:411 +0x9d
+io.Copy(...)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/io/io.go:388
+os/exec.(*Cmd).writerDescriptor.func1()
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/exec/exec.go:613 +0x34
+os/exec.(*Cmd).Start.func2(0x2fc6b9059fb8?)
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/exec/exec.go:768 +0x2c
+created by os/exec.(*Cmd).Start in goroutine 50
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/os/exec/exec.go:767 +0x9b7
+
+goroutine 34087 [select]:
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait.func1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:238 +0x5e
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait in goroutine 569
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:237 +0x99
+
+goroutine 564 [chan receive]:
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*debounce).latchWait(0x2fc6baca1680)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/debounce.go:145 +0xc5
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*debounce).loop(0x2fc6baca1680)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/debounce.go:77 +0x18
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.newDebounce in goroutine 9
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/debounce.go:45 +0x9f
+
+goroutine 267 [select]:
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait.func1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:238 +0x5e
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait in goroutine 567
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:237 +0x99
+
+goroutine 618 [select]:
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait.func1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:238 +0x5e
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait in goroutine 566
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:237 +0x99
+
+goroutine 33825 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b905be48?, 0x2fc6baca16a8?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x7ff61841c657?, {0x2fc6b905be48?, 0x7ff6183e41df?, 0x2fc6b905be40?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+golang.org/x/sys/windows.WaitForSingleObject(0x340, 0xffffffff)
+	C:/Users/runneradmin/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go:3641 +0x69
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait(0x2fc6ba31af80, 0x2fc6ba449220)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:245 +0xac
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsSubscription).run(0x2fc6ba449220)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:274 +0x1a5
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsBackend).subscribe in goroutine 9
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:460 +0xd9
+
+goroutine 569 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b9e1fe48?, 0x2fc6baca16a8?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x7ff61841c657?, {0x2fc6b9e1fe48?, 0x7ff6183e41df?, 0x2fc6b9e1fe40?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+golang.org/x/sys/windows.WaitForSingleObject(0x274, 0xffffffff)
+	C:/Users/runneradmin/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go:3641 +0x69
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait(0x2fc6bae3a580, 0x2fc6baca17c0)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:245 +0xac
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsSubscription).run(0x2fc6baca17c0)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:274 +0x1a5
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsBackend).subscribe in goroutine 9
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:460 +0xd9
+
+goroutine 568 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b94bbe48?, 0x2fc6baca16a8?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x7ff61841c657?, {0x2fc6b94bbe48?, 0x7ff6183e41df?, 0x2fc6b94bbe40?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+golang.org/x/sys/windows.WaitForSingleObject(0x324, 0xffffffff)
+	C:/Users/runneradmin/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go:3641 +0x69
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait(0x2fc6ba2ce040, 0x2fc6baca1770)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:245 +0xac
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsSubscription).run(0x2fc6baca1770)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:274 +0x1a5
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsBackend).subscribe in goroutine 9
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:460 +0xd9
+
+goroutine 33979 [select]:
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait.func1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:238 +0x5e
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait in goroutine 568
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:237 +0x99
+
+goroutine 567 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b9ebde48?, 0x1007ff619df1120?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x7ff61841c657?, {0x2fc6b9ebde48?, 0x7ff6183e41df?, 0x2fc6b9ebde40?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+golang.org/x/sys/windows.WaitForSingleObject(0x280, 0xffffffff)
+	C:/Users/runneradmin/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go:3641 +0x69
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait(0x2fc6ba83d680, 0x2fc6baca1720)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:245 +0xac
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsSubscription).run(0x2fc6baca1720)
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:274 +0x1a5
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsBackend).subscribe in goroutine 9
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:460 +0xd9
+
+goroutine 33624 [syscall]:
+syscall.syscalln(0x0?, 0x0?, {0x2fc6b9e45f38?, 0x2fc6bbd14b60?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/runtime/syscall_windows.go:427 +0x48
+syscall.SyscallN(0x2fc6bacd6380?, {0x2fc6b9e45f38?, 0x2fc6bae0f5e0?, 0x2fc6bae2aba8?})
+	C:/hostedtoolcache/windows/go/1.27.4/x64/src/syscall/dll_windows.go:99 +0x1e
+golang.org/x/sys/windows.CancelIoEx(0x30c, 0x2fc6b9e45f98?)
+	C:/Users/runneradmin/go/pkg/mod/golang.org/x/sys@v0.50.0/windows/zsyscall_windows.go:1802 +0x6d
+github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait.func1()
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:240 +0x7e
+created by github.com/microsoft/TypeScript/tsc/internal/fswatch.(*windowsRead).wait in goroutine 33825
+	D:/a/tsc-lsp-windows-shutdown-repro/tsc-lsp-windows-shutdown-repro/ts-src/tsc/internal/fswatch/windows.go:237 +0x99
