@@ -96,7 +96,13 @@ function session(root) {
           const target = compiles + 1;
           await new Promise((r) => setTimeout(r, 100));
           act();
-          if (!(await compiled(target))) { stalled = name; break; }
+          if (!(await compiled(target))) {
+            stalled = name;
+            // Keep waiting, to tell a stall that ends from one that doesn't.
+            const since = Date.now();
+            stalled += (await compiled(target, 280_000)) ? `; a compile came ${Math.round((Date.now() - since) / 1000) + 20} s after the step` : "; still no compile 300 s after the step";
+            break;
+          }
         }
         if (!stalled) cycles++;
       }
@@ -116,7 +122,7 @@ async function worker() {
     cycles += result.cycles;
     if (result.stalled) {
       stalls++;
-      console.log(`tsc ${sessions}: no compile within 20 s after "${result.stalled}" (cycle ${result.cycles + 1}). Last output:\n${result.log.split("\n").slice(-12).join("\n")}\n`);
+      console.log(`tsc ${sessions}: no compile within 20 s after ${result.stalled} (cycle ${result.cycles + 1}). Last output:\n${result.log.split("\n").slice(-12).join("\n")}\n`);
     }
     try { rmSync(join(root, ".."), { recursive: true, force: true }); } catch {}
   }

@@ -1,0 +1,63 @@
+name: watch-long
+
+# tsc --watch with a content mapper on main's tsc (ead0cb3473), four jobs at
+# once, waiting up to 300 s after a stall for a compile.
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: how long each job loops
+        default: "2400"
+
+permissions:
+  contents: read
+
+jobs:
+  loop:
+    name: main, watch-stall mapper, job ${{ matrix.job }}
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [1, 2, 3, 4]
+    runs-on: windows-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: microsoft/TypeScript
+          ref: ead0cb347317c6bb635f7d44934bf5526b2cced5
+          path: ts-src
+          fetch-depth: 1
+          sparse-checkout: |
+            tsc/cmd
+            tsc/internal
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+          cache: false
+      - name: Build tsc with a dump when a watch close runs past 5 s
+        run: |
+          set -euo pipefail
+          sed 's/^package PKG$/package watchmanager/' debug/stall_dump.go.txt > ts-src/tsc/internal/execute/watchmanager/stall_dump.go
+          sed -i 's/^\(\t*\)wd\.closer\.Close()$/\1func() { defer startStallDump("watch-close")(); wd.closer.Close() }()/' ts-src/tsc/internal/execute/watchmanager/watchmanager.go
+          grep -n "startStallDump" ts-src/tsc/internal/execute/watchmanager/watchmanager.go
+          cd ts-src/tsc && GOWORK=off go build -o "$RUNNER_TEMP/tsc.exe" ./cmd/tsc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --no-save typescript@7.2.0-dev.20261208.1
+      - run: cp "$RUNNER_TEMP/tsc.exe" "$(find node_modules/@typescript -name tsc.exe)" && node node_modules/typescript/bin/tsc --version
+      - run: |
+          mkdir -p "$RUNNER_TEMP/dumps"
+          TSC_GOROUTINE_DUMP_DIR="$RUNNER_TEMP/dumps" node watch-stall.mjs ${{ inputs.seconds }} mapper
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dumps-${{ matrix.job }}
+          path: ${{ runner.temp }}/dumps
+          if-no-files-found: ignore
